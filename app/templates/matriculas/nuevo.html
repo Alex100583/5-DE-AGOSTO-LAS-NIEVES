@@ -1,0 +1,51 @@
+ <style>
+        body {
+            background-image: url("{{ url_for('static', filename='img/COLEGIO.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Para que no se mueva */
+        }
+
+        table {
+            background: rgba(255, 255, 255, 0.8);
+            border-collapse: collapse;
+            width: 80%;
+            margin: auto;
+        }
+
+        th, td {
+            padding: 8px;
+            border: 1px solid #333;
+        }
+
+        h1 {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 10px;
+            width: 50%;
+            margin: auto;
+            text-align: center;
+        }
+    </style>
+
+<h1>Nueva Matrícula</h1>
+<form method="POST">
+    Estudiante:
+    <select name="estudiante" required>
+        {% for e in estudiantes %}
+        <option value="{{ e.id }}">{{ e.nombres }} {{ e.apellidos }}</option>
+        {% endfor %}
+    </select><br>
+
+    Nivel:
+    <select name="nivel" required>
+        {% for n in niveles %}
+        <option value="{{ n.id }}">{{ n.nombre }}</option>
+        {% endfor %}
+    </select><br>
+
+    Año: <input type="text" name="año" required><br>
+
+    <button type="submit">Matricular</button>
+</form>
+<a href="{{ url_for('matriculas.index') }}">Volver</a>

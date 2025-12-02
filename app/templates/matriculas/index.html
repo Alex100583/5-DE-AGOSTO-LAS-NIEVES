@@ -1,0 +1,49 @@
+ <style>
+        body {
+            background-image: url("{{ url_for('static', filename='img/COLEGIO.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Para que no se mueva */
+        }
+
+        table {
+            background: rgba(255, 255, 255, 0.8);
+            border-collapse: collapse;
+            width: 80%;
+            margin: auto;
+        }
+
+        th, td {
+            padding: 8px;
+            border: 1px solid #333;
+        }
+
+        h1 {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 10px;
+            width: 50%;
+            margin: auto;
+            text-align: center;
+        }
+    </style>
+
+<h1>Matrículas</h1>
+<a href="{{ url_for('matriculas.nuevo') }}">Nueva Matrícula</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Estudiante</th>
+        <th>Nivel</th>
+        <th>Año</th>
+    </tr>
+    {% for m in matriculas %}
+    <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.estudiante.nombres }} {{ m.estudiante.apellidos }}</td>
+        <td>{{ m.nivel.nombre }}</td>
+        <td>{{ m.año }}</td>
+    </tr>
+    {% endfor %}
+</table>
+  <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
